@@ -5,16 +5,29 @@ substitutions:
   firmware_voice_binding:
     voice_assistant:
       microphone:
-      - id: va_mic_source
+        id: va_mic_source
         microphone: native_mic_raw
-        bits_per_sample: 16
-        channels:
-        - 1
-        gain_factor: 1
+        bits_per_sample: 16         # 음성 인식용 16bit
+        channels: [1]               # 두 번째 입력 채널
+        gain_factor: 1              # 마이크 소프트웨어 증폭
+    
       media_player: speaker_media_player
-      noise_suppression_level: 2
-      auto_gain: 31dBFS
-      volume_multiplier: 2.0
+    
+      noise_suppression_level: 2    # 주변 소음 제거 (0~4)
+      auto_gain: 31dBFS             # 자동 게인 조절 (0~31dBFS)
+      volume_multiplier: 2.0        # 음성 입력 2배 증폭
+      
+      # microphone:
+      # - id: va_mic_source
+      #   microphone: native_mic_raw
+      #   bits_per_sample: 16
+      #   channels:
+      #   - 1
+      #   gain_factor: 1
+      # media_player: speaker_media_player
+      # noise_suppression_level: 2
+      # auto_gain: 31dBFS
+      # volume_multiplier: 2.0
   firmware_wake_word_binding:
     micro_wake_word:
       microphone:
